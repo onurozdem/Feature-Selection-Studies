@@ -1,6 +1,7 @@
 import pandas as pd
 from DataProcesses import DataGetting as dg
 from DataProcesses import DataPreprocessing as dp
+from DataProcesses import DataSplitter as ds
 from Utils import ConfigHandler as ch
 
 def get_data(data_platform, kaggle_data_path, dataset_path, username, key):
@@ -30,6 +31,15 @@ def preprocess_data(data, drop_features, target_feature, binary_label_threshold)
     except Exception as e:
         raise Exception("Data preprocessing error") from e
 
+def split_data(data, target_feature, work_directory, test_rate=0.2):
+    try:
+        ds.DataSplitter.train_test_split(data=data,
+                                         target_feature=target_feature,
+                                         work_directory=work_directory,
+                                         test_rate=test_rate)
+    except Exception as e:
+        raise Exception("Data splitting error") from e
+
 if __name__ == "__main__":
     try:
         configs = ch.ConfigParser().read_config()
@@ -44,6 +54,10 @@ if __name__ == "__main__":
                                          target_feature=configs["datasets"]["target_feature"],
                                          binary_label_threshold=configs["datasets"]["binary_label_threshold"])
 
-        a = 1
+        split_data(data=processed_data,
+                   target_feature="target_label",
+                   work_directory=configs["project"]["work_directory"],
+                   test_rate=configs["datasets"]["test_rate"])
+
     except Exception as e:
         raise e

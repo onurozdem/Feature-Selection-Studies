@@ -15,3 +15,7 @@ kaggle:
   key: KGAT_f6a25bd2715560a7988757aa370dd7f8
 project:
   work_directory:
+model:
+  top_n_feature: 15
+  correlation_threshold: 0.85
+  correlation_method: pearson
