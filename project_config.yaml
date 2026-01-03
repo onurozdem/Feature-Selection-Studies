@@ -1,0 +1,17 @@
+datasets:
+  data_platform: kaggle
+  kaggle_dataset_path: thehapyone/uci-online-news-popularity-data-set
+  path: Datasets
+  train_rate: 80
+  test_rate: 20
+  k_fold_validation: 5
+  validation_number: 1
+  drop_features:
+    - url
+  target_feature: shares
+  binary_label_threshold: 1400
+kaggle:
+  username: onurozdemir94
+  key: KGAT_f6a25bd2715560a7988757aa370dd7f8
+project:
+  work_directory:
