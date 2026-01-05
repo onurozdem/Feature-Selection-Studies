@@ -6,6 +6,13 @@ class DataSplitter:
 
     @staticmethod
     def train_test_split(data, target_feature, work_directory, test_rate=0.2):
+        """"
+        veri setini belirlenen oranlarda eğitim ve test için bölnen fonksiyondur
+        :param data: işlem yapılmak istenen veri seti
+        :param target_feature hedef değişken kolonunun adı
+        :param work_directory projenin çalıştığı dizin
+        :param test_rate eğitim kümesinin oransal büyüklüğü
+        """
         y = data[target_feature]
         X = data.drop(target_feature, axis=1)
 

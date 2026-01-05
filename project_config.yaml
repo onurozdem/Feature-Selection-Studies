@@ -4,18 +4,40 @@ datasets:
   path: Datasets
   train_rate: 80
   test_rate: 20
-  k_fold_validation: 5
-  validation_number: 1
   drop_features:
     - url
+    - timedelta
   target_feature: shares
   binary_label_threshold: 1400
 kaggle:
-  username: onurozdemir94
-  key: KGAT_f6a25bd2715560a7988757aa370dd7f8
+  username: xxxxxx
+  key: xxxxxxxxxx
 project:
   work_directory:
 model:
+  k_fold_validation: 5
   top_n_feature: 15
   correlation_threshold: 0.85
   correlation_method: pearson
+  filter_selection_strategy: mean
+  scoring_metrics:
+    - accuracy
+    - f1
+  all_feature_model_parameters:
+    - l1_ratio: 0
+      c: 0.1
+  filter_feature_model_parameters:
+    - l1_ratio: 0
+      c: 0.9
+  wrapper_feature_model_parameters:
+    - l1_ratio: 0
+      c: 0.1
+  embedded_feature_model_parameters:
+    - l1_ratio: 0
+      c: 0.6
+  wrapper_best_feature_model_parameters:
+    - l1_ratio: 0
+      c: 0.7
+  filter_best_feature_model_parameters:
+    - l1_ratio: 0
+      c: 0.7

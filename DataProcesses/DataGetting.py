@@ -3,11 +3,19 @@ import os
 
 
 class KaggleDataGetting:
+    """"Kaggle Veri Setlerinin çekminde kullanımak üzere geliştirilmiştir. Proje ayar dosyasında kaggle key tanımlanmalıdır"""
     def __init__(self, username, key):
         os.environ['KAGGLE_USERNAME'] = username
         os.environ['KAGGLE_KEY'] = key
 
     def get_data(self, kaggle_data_path, download_path, datasets_path):
+        """
+        kaggle sitesinden hazır veri setleri çekmek için ve projenin Datasets dizinine kaydetmek için geliştirilmiş fonksiyondur.
+        :param kaggle_data_path: kaggle üzerindeki verinin yolu
+        :param download_path: geçici olarak kaggle zip lerinin çıkacağı dizin
+        :param datasets_path: kalıcı olarak veri setinin kaydedileceği dizin
+        :return: beliritlen kaggle hazır veri setini data frame olarak döner
+        """
         # kaggle ayarları gerektiği için importtan önce burada yapıldı import işlemi
         import kaggle
 
